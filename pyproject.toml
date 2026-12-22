@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hpu"
+version = "0.1.0"
+description = "Heuristic Processing Unit: a deterministic target machine for business plans"
+requires-python = ">=3.10"
+dependencies = ["networkx>=3.0"]
+
+[project.optional-dependencies]
+yaml = ["pyyaml"]
+test = ["pytest>=7", "pyyaml"]
+
+[project.scripts]
+hpu = "hpu.cli:main"
+
+[tool.setuptools]
+packages = ["hpu"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
